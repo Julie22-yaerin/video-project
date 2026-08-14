@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "remotion studio src/index.ts",
-    "build": "remotion render src/index.ts LyceumTeaser out/lyceum-teaser.mp4",
+    "build": "remotion render src/index.ts LyceumArgument out/lyceum-argument.mp4",
+    "build:v1": "remotion render src/index.ts LyceumTeaser out/lyceum-teaser.mp4",
     "upgrade": "remotion upgrade"
   },
   "dependencies": {

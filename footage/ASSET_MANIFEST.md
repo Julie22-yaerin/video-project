@@ -1,130 +1,112 @@
 # Asset Manifest
 
-Source: `video1.zip` (23 raw files, pulled via Git LFS, reviewed frame-by-frame
-and sorted below before any editing started). The zip has been removed from
-the repo — everything it contained now lives in the category folders below.
-`footage/_previews/` holds small JPG contact-sheet frames (1 per photo, 3 per
-video) so you can browse content without opening the full-size originals.
+Two rounds of raw material have gone into this project:
 
-Categories match the asset groups named in `MASTER_PROMPT.md` (A–E), plus two
-groups the prompt doesn't name but the raw dump contained anyway.
+1. `video1.zip` (23 files) — the original photo/video dump, reviewed and
+   sorted for `MASTER_PROMPT_V1.md`.
+2. A second drop (3 stock-footage clips + a "giọng mới" ["new voice"] zip
+   of 9 voiceover takes) — added for `MASTER_PROMPT_V2.md`, the current
+   brief. **Per that brief, all video from round 1 (the face-camera takes
+   and the laptop-keyboard B-roll) has been removed** — V2 is explicitly
+   "no face reveal," and the old video didn't fit any motif V2 asks for.
+   The photos from round 1 are kept; V2 uses them as evidence-card
+   material.
 
-## B — Face-camera (`footage/face-camera/`)
+`footage/_previews/` holds small JPG contact-sheet frames from round 1 for
+quick browsing.
 
-The prompt calls for exactly one brief face reveal, used only for "I'm
-betting the entire academic year on this." / "If I fail, I'll fail
-publicly." These are the only two candidate clips — same outfit, same room,
-almost certainly the same sitting.
+## B — Face-camera — REMOVED
 
-| File | Duration | Content | Notes |
+`footage/face-camera/` (two takes, `take1_smiling.MP4` /
+`take2_neutral_longer.MP4`) and `footage/bts-recording-process/` (seven
+near-identical keyboard B-roll clips) have been deleted from this repo.
+V1's manifest previously documented them in detail; see git history
+(`git show 584af70:` / the commit before this one) if they're needed again.
+
+## Stock-footage motifs (new, for V2) — `footage/motif-*/`
+
+`MASTER_PROMPT_V2.md` calls for exactly three recurring motifs. Three
+clips were supplied; here's what each actually shows, and how it maps:
+
+| Folder | File | Content | Maps to |
 |---|---|---|---|
-| `take1_smiling.MP4` (orig. `MyResultVideo.MP4`) | 5.97s | Talking head, smiling/soft delivery | Tone reads warm, not "cold/controlled" — the brief explicitly wants restraint here |
-| `take2_neutral_longer.MP4` (orig. `MyResultVideo 2.MP4`) | 21.3s | Same setup, flatter/more neutral expression, much longer take | **Recommended primary source** — closer to the brief's tone; long enough to scrub for a clean, unsmiling 4–6s window |
+| `motif-system/` | `classroom.mp4` (3840×2160, 25fps, 11.8s) | A teacher addressing a classroom of students at desks | "Standardized system" — used in place of the brief's factory/conveyor-belt motif, which has no footage (see gap below) |
+| `motif-building/` | `hands-sculpting.mp4` (3840×2160, 25fps, 9.8s) | Close-up hands working wet clay/sculpting material on a workbench | "Hands building/coding/lab work = independent learning and creation" |
+| `motif-solitude/` | `lone-figure-horizon.mp4` (2160×3840 vertical, 60fps, 15.2s) | A silhouetted figure alone on a tidal flat at sunset, holding a board | "Lone person walking/running = confinement/pressure" |
 
-**Caveat:** neither clip's audio has been transcribed/verified against the
-script. Scrub both for the actual line reads before cutting — do not assume
-either take contains a usable read of both sentences.
+**Gap:** no literal factory/conveyor-belt footage exists. `motif-system`
+(classroom) is used as its stand-in throughout `src/segments.ts` — it's a
+reasonable substitute (it directly matches the script's explicit
+"classroom desks" beat) but it is not a conveyor belt. If that literal
+shot matters, it still needs to be sourced.
 
-## C — School / academic (`footage/school-academic/`)
+## Voiceover — `footage/voiceover/` (new, for V2)
 
-| File | Content |
-|---|---|
-| `IMG_2359.JPG` | Vietnamese exam paper (history test, multiple choice + short answer) — good for "exam-related imagery" |
+Nine MP3s arrived in a zip named "giọng mới" (new voice) — this is the
+first round with any voiceover audio at all (V1 had none). Renamed here in
+assumed script order based on filename/recording sequence, **not verified
+by transcription** (no ASR/audio playback available in this environment):
 
-**Gap:** this is the entire school category. No textbook flatlays, no
-classroom, no clock, no desk-studying shot, no video of school life —
-everything the 0:03–0:08 and 0:14–0:21 beats ask for ("school → classroom →
-textbook → exam → school environment", "clock → notes → textbook") has to
-either lean on this one exam photo + the notebook/screen images in
-`learning-research/`, or be re-shot.
+| File | Orig. filename | Duration | Assumed segment |
+|---|---|---|---|
+| `01_hook.mp3` | IMG_3629.mp3 | 10.176s | HOOK |
+| `02_the-system.mp3` | IMG_3630.mp3 | 7.680s | THE SYSTEM |
+| `03_the-contradiction.mp3` | IMG_3634.mp3 | 6.312s | THE CONTRADICTION |
+| `04_learning-outside-the-box.mp3` | IMG_3636.mp3 | 8.304s | LEARNING OUTSIDE THE BOX |
+| `05_the-trap.mp3` | IMG_3638.mp3 | 12.528s | THE TRAP |
+| `06_the-question.mp3` | IMG_3639.mp3 | 13.872s | THE QUESTION |
+| `07_the-release.mp3` | IMG_3640.mp3 | 13.344s | THE RELEASE |
+| `08_ending.mp3` | IMG_3651.mp3 | 12.408s | ENDING |
+| `09_unidentified-short-clip.mp3` | IMG_3652.mp3 | 0.360s | Not used — volume analysis shows this is near-silent (-49dB mean), i.e. room tone/an empty take, not a spoken line |
 
-## D — Learning / research (`footage/learning-research/`)
+**Important caveat:** these 8 real clips sum to ~84.6s, far more than the
+brief's ~52s target runtime. That means they are very likely **raw,
+multi-take recordings** (the founder reading each line several times
+per file), not single clean reads. `src/segments.ts` currently plays each
+clip in full — the composition is a **raw assembly**, not a trimmed final
+cut. A human needs to listen to each file, identify the one clean take of
+the intended line, trim to it, and replace the file in
+`footage/voiceover/` + `public/audio/` (same filename). Segment durations
+in `src/segments.ts` should shrink to match once that happens.
 
-| File | Content |
-|---|---|
-| `IMG_2328.PNG` | Screen capture of an MIT OCW calculus lecture (implicit differentiation, chalkboard) |
-| `IMG_2349.HEIC` | Photo of a laptop screen playing the same/a similar MIT OCW lecture (inverse functions) |
-| `IMG_2635.HEIC` | Photo of a phone/tablet showing a linear algebra textbook page (Strang-style elimination) |
+## C — School / academic, D — Learning/research, D (building) — Building/product, E — Chemistry
 
-Good match for "books / MIT OCW / advanced learning material / laptop /
-educational content." **Gap:** no scrolling-UI footage of an actual
-learning app or feed — the 0:21–0:28 "dumb-scroll" beat and its
-`content → question → thinking → answer → next content` sequence has no
-literal source material yet. Nothing here shows the founder physically
-studying either (no hands-on-notebook or in-progress work shot).
-
-## D (building) — Building / product (`footage/building-product/`)
-
-Not a named category in the prompt, but the closest match to "spend the
-rest of my time building" (0:34–0:40) and "independent learning/building"
-(0:14–0:21).
-
-| File | Content |
-|---|---|
-| `IMG_2648.JPG` | Laptop screen: a product landing page ("ScholarCritique — The Critique Council for Olympiad Minds") next to a code editor mid-edit | Strongest "building" evidence in the whole set — actual product + actual code |
-| `IMG_3479.HEIC` | Laptop screen: Zoho Mail/domain setup screen (Vietnamese UI) | Weaker, more administrative; usable as a quick insert, not a hero shot |
-
-## E — Chemistry / experimentation (`footage/chemistry/`)
+Unchanged from V1 — see below. All still images; still valid as evidence
+cards for V2's "fragmented evidence, not a slideshow" treatment.
 
 | File | Content |
 |---|---|
-| `IMG_2041.HEIC` | Beaker, yellow reaction/precipitate, close-up |
-| `IMG_2042.HEIC` | Same reaction, closer, plus a sample dish being examined |
-| `IMG_2070.HEIC` | Beaker with cloudy/beige residue |
-| `IMG_2181.HEIC` | Graduated beaker, cloudy precipitate settling |
-| `IMG_2157.HEIC` | Blue nitrile glove holding a test strip |
-| `IMG_2166.HEIC` | Handwritten lab notebook page (reaction equations, FeSO4/PAC/NaHCO3 notes) |
-| `IMG_2074.HEIC` | Close selfie, founder wearing safety glasses | This is the "founder wearing safety glasses" shot the prompt names explicitly |
+| `school-academic/IMG_2359.JPG` | Vietnamese exam paper |
+| `learning-research/IMG_2328.PNG` | MIT OCW lecture screen capture (chalkboard) |
+| `learning-research/IMG_2349.jpg` | Laptop playing an MIT OCW lecture |
+| `learning-research/IMG_2635.jpg` | Photo of a linear-algebra textbook page |
+| `building-product/IMG_2648.JPG` | Laptop: product landing page + code editor |
+| `building-product/IMG_3479.jpg` | Laptop: Zoho Mail/domain setup screen |
+| `chemistry/IMG_2041.jpg`, `IMG_2042.jpg`, `IMG_2070.jpg`, `IMG_2181.jpg` | Beaker/reaction stills |
+| `chemistry/IMG_2157.jpg` | Gloved hand holding a test strip |
+| `chemistry/IMG_2166.jpg` | Handwritten lab notebook page |
 
-All stills, no video. Matches the brief's instruction to use this material
-"sparingly as proof of personality, not as a chemistry tutorial" — there's
-no procedural/instructional footage to accidentally over-use here, which is
-good given rule 6 (no dangerous procedures in instructional detail).
+## Deliberately excluded from V2 (face visible)
 
-## BTS / recording-process — not in the prompt's asset list (`footage/bts-recording-process/`)
+* `chemistry/IMG_2074.jpg` — close selfie in safety glasses. Kept in the
+  folder (still a valid V1 "chemistry personality" asset), but **not used
+  anywhere in `src/segments.ts`** — V2's rule is explicit: "No face
+  reveal."
+* `flagged-review/IMG_2626.jpg` — casual peace-sign selfie, already
+  flagged in V1 for tone; doubly excluded now for the same face-reveal
+  rule.
 
-| File | Duration |
-|---|---|
-| `IMG_3599.MOV` | 6.8s |
-| `IMG_3600.MOV` | 7.6s |
-| `IMG_3601.MOV` | 9.0s |
-| `IMG_3602.MOV` | 12.3s |
-| `IMG_3605.MOV` | 8.3s |
-| `IMG_3606.MOV` | 8.0s |
-| `IMG_3609.MOV` | 4.9s |
+## Coverage gaps against `MASTER_PROMPT_V2.md`
 
-All seven are the **same static tripod shot**: a MacBook keyboard/corner on
-a wood desk, with a voice-memo/screen recorder visibly running on the
-laptop screen (this is almost certainly B-roll of the voiceover itself
-being recorded). No school, chemistry, or face content in any of them —
-they don't fill any of the A–E categories. Only real use case: a single
-brief textural insert (e.g. a micro-zoom cutaway) if the edit wants a
-"one person, one laptop, no crew" visual beat. Do not treat this as general
-laptop/building footage — it's the same 7 near-duplicate takes of one shot.
-
-## Flagged for review — tone conflict (`footage/flagged-review/`)
-
-| File | Content | Why flagged |
-|---|---|---|
-| `IMG_2626.HEIC` | Selfie, peace sign, notebook of study notes in frame, playful expression | Directly conflicts with rule 1/2 ("Do not make the founder look childish," "Do not make the video wholesome") — kept out of the main categories rather than deleted, since it's still useful evidence of "studying," but the peace-sign framing should be cropped out or the shot skipped entirely |
-
-## Coverage gaps against `MASTER_PROMPT.md`
-
-Before cutting, note what this footage dump does **not** give you:
-
-1. **No video of school/classroom life** — only one exam photo.
-2. **No scrolling-app / feed UI footage** for the "dumb-scroll my way
-   through school" beat (0:21–0:34) — nothing shows the actual learning
-   mechanism in motion.
-3. **No clock shot**, despite being called out twice in the script
-   (0:08–0:14 and 0:14–0:21).
-4. **No lab-in-motion video** — chemistry is stills only.
-5. Face-camera footage exists but its **tone (smiling/soft) undershoots**
-   the "cold, controlled" direction; `take2_neutral_longer.MP4` is the
-   better of the two but still needs to be scrubbed for the right moment.
-
-None of this blocks a first cut — the manifest above is enough to storyboard
-0:00–0:21 and 0:34–0:50 — but 0:21–0:34 (the scrolling/hypothesis beat) has
-no literal source material and will need either new capture (a screen
-recording of the actual scrolling mechanism) or a stand-in from
-`learning-research/` used more abstractly than the script implies.
+1. **No conveyor-belt/factory footage** — classroom stock footage stands
+   in; see above.
+2. **No literal "empty corridor" / "door closing" footage** for The Trap —
+   `src/segments.ts` reuses the classroom and lone-figure motifs at a
+   tighter crop instead.
+3. **No clock footage or image** anywhere in either asset drop, despite
+   being named three times in the script (The System, The Contradiction,
+   The Question). The Question segment uses a `TIME` keyword card instead
+   of a literal clock.
+4. **Voiceover is unverified and untrimmed** — see the table above. This
+   is the single most important gap to close before this is a finished
+   cut, since duration/pacing of the whole video depends on it.
